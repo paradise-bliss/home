@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paradise Bliss Promoter &amp; Task Hub • Graphics &amp; Hosted Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif']
+          },
+          colors: {
+            'bliss-dark': '#09090b',
+            'bliss-card': '#111114',
+            'bliss-surface': '#18181d',
+            'bliss-border': '#27272f',
+            'bliss-gold': '#fbbf24',
+            'bliss-goldHover': '#f59e0b'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    svg {
+      max-width: 100%;
+    }
+  </style>
+</head>
+<body class="bg-bliss-dark text-gray-100 min-h-screen antialiased selection:bg-amber-400 selection:text-black">
+  <!-- Hosted Live Status Bar -->
+  <div class="bg-emerald-950/70 border-b border-emerald-500/30 text-emerald-200 text-[11px] py-1.5 px-4">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 font-medium">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span>Hosted Graphics &amp; Promoter Hub Preview • Custom SVG graphics &amp; interactive state enabled</span>
+      </div>
+      <span class="font-mono text-emerald-300">paradise-bliss-graphics-hub</span>
+    </div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="border-b border-bliss-border bg-bliss-card/95 sticky top-0 z-30 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- Custom Brand Emblem SVG -->
+        <svg class="w-10 h-10 shrink-0" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="#18181d" stroke="#fbbf24" stroke-width="1.5" />
+          <circle cx="24" cy="24" r="14" fill="#fbbf24" fill-opacity="0.14" />
+          <path d="M24 11C18.5 11 14 15.5 14 21C14 27.5 24 37 24 37C24 37 34 27.5 34 21C34 15.5 29.5 11 24 11Z" stroke="#fbbf24" stroke-width="2" />
+          <circle cx="24" cy="20.5" r="4.5" fill="#fbbf24" />
+        </svg>
+        <div>
+          <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">
+            PARADISE BLISS <span class="text-bliss-gold">PROMOTER &amp; TASK HUB</span>
+          </h1>
+          <p class="text-[11px] sm:text-xs text-gray-400 mt-0.5">
+            Maryland Street, Hilltop (Beside End In Praise Lodge) • WhatsApp: <strong class="text-gray-200">+234 816 336 5896</strong>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+          12pm – 6pm Daily Window
+        </span>
+
+        <div id="header-user-badge" class="hidden items-center gap-2 px-3 py-1.5 rounded-xl bg-bliss-surface border border-bliss-gold/40 text-xs">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="text-gray-300">Logged in: <strong id="header-user-code" class="text-bliss-gold font-mono"></strong></span>
+          <button type="button" onclick="logoutPromoter()" class="text-red-400 hover:text-red-300 font-bold ml-1 cursor-pointer">
+            Logout
+          </button>
+        </div>
+
+        <button
+          id="header-login-btn"
+          type="button"
+          onclick="openAuthModal('login')"
+          class="px-3 py-1.5 rounded-xl bg-bliss-gold hover:bg-bliss-goldHover text-black text-xs font-extrabold transition cursor-pointer"
+        >
+          Promoter Login / Sign Up
+        </button>
+
+        <button
+          type="button"
+          onclick="openAdminModal()"
+          class="px-3 py-1.5 rounded-xl bg-bliss-surface hover:bg-bliss-border border border-bliss-border text-xs font-semibold text-bliss-gold transition cursor-pointer"
+        >
+          Manager Admin
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+    <!-- Hero Banner with Custom Vector Artwork -->
+    <section class="rounded-2xl bg-gradient-to-br from-[#19160d] via-bliss-card to-[#0b1512] border border-bliss-gold/40 p-5 sm:p-6 shadow-xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+        <div class="lg:col-span-7 space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-[11px] font-bold text-bliss-gold">
+            <span>VISUAL PROMOTER WORKSPACE</span>
+            <span>•</span>
+            <span>₦1,000+ MIN PAYOUT</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white leading-tight">
+            Promote Meals, Grills, Drinks &amp; Lounge Nights at <span class="text-bliss-gold">Paradise Bliss</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+            Create your promoter account to generate your personal <strong class="text-bliss-gold font-mono">PB-XXXX</strong> code, auto-fill today's 24-hour rotating write-up, download category graphic cards, and track daily submissions.
+          </p>
+          <div id="account-status-bar" class="pt-1 flex flex-wrap items-center gap-2.5">
+            <div id="account-logged-out-msg" class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onclick="openAuthModal('login')"
+                class="px-4 py-2 rounded-xl bg-bliss-surface hover:bg-bliss-border border border-bliss-border text-xs font-bold text-white transition cursor-pointer"
+              >
+                Login
+              </button>
+              <button
+                type="button"
+                onclick="openAuthModal('register')"
+                class="px-4 py-2 rounded-xl bg-bliss-gold hover:bg-bliss-goldHover text-black text-xs font-extrabold transition cursor-pointer"
+              >
+                Create Promoter Account
+              </button>
+            </div>
+            <div id="account-logged-in-msg" class="hidden flex-wrap items-center gap-2 text-xs">
+              <span class="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-bold">
+                Active: <span id="welcome-promoter-name">Promoter</span> (<span id="welcome-promoter-code" class="font-mono">PB-0000</span>)
+              </span>
+              <span class="text-gray-400">Phone: <strong id="welcome-promoter-phone" class="text-gray-200"></strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Custom Hero Graphic Illustration -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl bg-bliss-dark/90 border border-bliss-border p-3 shadow-inner">
+            <svg class="w-full h-44" viewBox="0 0 420 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Paradise Bliss promotion workflow graphic">
+              <defs>
+                <linearGradient id="goldGlow" x1="0" y1="0" x2="420" y2="180" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.22" />
+                  <stop offset="55%" stop-color="#10b981" stop-opacity="0.10" />
+                  <stop offset="100%" stop-color="#09090b" stop-opacity="0.9" />
+                </linearGradient>
+              </defs>
+              <rect width="420" height="180" rx="14" fill="url(#goldGlow)" />
+              <!-- Step 1: Post -->
+              <rect x="20" y="28" width="114" height="124" rx="12" fill="#111114" stroke="#fbbf24" stroke-opacity="0.5" />
+              <circle cx="77" cy="64" r="18" fill="#fbbf24" fill-opacity="0.15" />
+              <path d="M70 64H84M77 57V71" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round" />
+              <text x="77" y="102" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">1. Share Post</text>
+              <text x="77" y="118" text-anchor="middle" fill="#9ca3af" font-size="9">12pm – 6pm Window</text>
+              <text x="77" y="134" text-anchor="middle" fill="#fbbf24" font-size="9" font-weight="600">Use PB Code</text>
+
+              <!-- Arrow 1 -->
+              <path d="M142 90H156" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" />
+              <path d="M152 86L157 90L152 94" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+
+              <!-- Step 2: Verify -->
+              <rect x="163" y="28" width="114" height="124" rx="12" fill="#111114" stroke="#38bdf8" stroke-opacity="0.5" />
+              <circle cx="220" cy="64" r="18" fill="#38bdf8" fill-opacity="0.15" />
+              <path d="M212 64L218 70L229 59" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+              <text x="220" y="102" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">2. Track Reach</text>
+              <text x="220" y="118" text-anchor="middle" fill="#9ca3af" font-size="9">WA / TikTok / FB</text>
+              <text x="220" y="134" text-anchor="middle" fill="#38bdf8" font-size="9" font-weight="600">Proof &amp; Views</text>
+
+              <!-- Arrow 2 -->
+              <path d="M285 90H299" stroke="#34d399" stroke-width="2" stroke-linecap="round" />
+              <path d="M295 86L300 90L295 94" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+
+              <!-- Step 3: Earn -->
+              <rect x="306" y="28" width="94" height="124" rx="12" fill="#111114" stroke="#34d399" stroke-opacity="0.55" />
+              <circle cx="353" cy="64" r="18" fill="#34d399" fill-opacity="0.15" />
+              <text x="353" y="69" text-anchor="middle" fill="#34d399" font-size="15" font-weight="800">₦</text>
+              <text x="353" y="102" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">3. Payout</text>
+              <text x="353" y="118" text-anchor="middle" fill="#9ca3af" font-size="9">Min ₦1,000+</text>
+              <text x="353" y="134" text-anchor="middle" fill="#34d399" font-size="9" font-weight="600">+₦500 Orders</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Payout Rate & Daily Limit Summary Cards -->
+    <section aria-label="Payout Rates and Daily Cap" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+      <div class="p-4 rounded-2xl bg-bliss-card border border-bliss-border shadow">
+        <p class="text-[11px] uppercase tracking-wider text-emerald-400 font-bold">WhatsApp Status</p>
+        <p class="text-2xl font-extrabold text-white mt-1">₦100</p>
+        <p class="text-xs text-gray-400 mt-1">150+ real views after 20–23 hours</p>
+      </div>
+      <div class="p-4 rounded-2xl bg-bliss-card border border-bliss-border shadow">
+        <p class="text-[11px] uppercase tracking-wider text-sky-400 font-bold">TikTok or Facebook</p>
+        <p class="text-2xl font-extrabold text-white mt-1">₦200</p>
+        <p class="text-xs text-gray-400 mt-1">+₦500 bonus at 1,000+ views (Public post)</p>
+      </div>
+      <div class="p-4 rounded-2xl bg-bliss-card border border-bliss-border shadow">
+        <p class="text-[11px] uppercase tracking-wider text-bliss-gold font-bold">Customer Order Bonus</p>
+        <p class="text-2xl font-extrabold text-white mt-1">+₦500</p>
+        <p class="text-xs text-gray-400 mt-1">Per order using your personal promo code</p>
+      </div>
+      <div class="p-4 rounded-2xl bg-bliss-card border border-bliss-border shadow">
+        <p class="text-[11px] uppercase tracking-wider text-amber-300 font-bold">Payout &amp; Daily Cap</p>
+        <p class="text-2xl font-extrabold text-white mt-1">₦1,000+</p>
+        <p class="text-xs text-gray-400 mt-1">Min withdrawal • Strictly 1 task/day (12pm–6pm)</p>
+      </div>
+    </section>
+
+    <!-- Wallet & Task Submission Row -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <div class="rounded-2xl bg-bliss-card border border-bliss-border p-5 space-y-4 shadow">
+        <div class="flex items-center justify-between border-b border-bliss-border pb-3">
+          <div>
+            <h2 class="text-sm font-bold uppercase tracking-wider text-bliss-gold">Promoter Wallet</h2>
+            <p class="text-xs text-gray-400 mt-0.5">Minimum payout threshold: <strong class="text-white">₦1,000</strong></p>
+          </div>
+          <span id="wallet-code-pill" class="px-2.5 py-1 rounded-lg bg-bliss-surface border border-bliss-border font-mono text-xs text-gray-300">
+            GUEST
+          </span>
+        </div>
+
+        <div class="p-4 rounded-xl bg-bliss-dark border border-bliss-border space-y-1">
+          <p class="text-xs text-gray-400">Approved Wallet Balance</p>
+          <p id="wallet-balance-display" class="text-3xl font-extrabold text-white">₦0</p>
+          <p id="wallet-payout-status" class="text-xs text-amber-300 font-medium">Locked until balance reaches ₦1,000+</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-bliss-dark border border-bliss-border">
+            <p class="text-gray-400">Tasks Logged</p>
+            <p id="wallet-task-count" class="text-lg font-extrabold text-white mt-0.5">0</p>
+          </div>
+          <div class="p-3 rounded-xl bg-bliss-dark border border-bliss-border">
+            <p class="text-gray-400">Order Bonuses</p>
+            <p id="wallet-referral-count" class="text-lg font-extrabold text-emerald-400 mt-0.5">0</p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onclick="requestPayout()"
+          class="w-full py-2.5 rounded-xl bg-bliss-gold hover:bg-bliss-goldHover text-black text-xs font-extrabold transition cursor-pointer"
+        >
+          Request Payout on WhatsApp
+        </button>
+      </div>
+
+      <div class="lg:col-span-2 rounded-2xl bg-bliss-card border border-bliss-border p-5 space-y-4 shadow">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-bliss-border pb-3">
+          <div>
+            <h2 class="text-base font-bold text-white">Submit Daily Promotion Proof</h2>
+            <p class="text-xs text-gray-400">1 task per calendar day • Recommended window: 12pm – 6pm</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-bliss-gold border border-amber-500/30">
+            1 Task / Day Limit
+          </span>
+        </div>
+
+        <form id="task-submit-form" onsubmit="handleTaskSubmit(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
+          <div>
+            <label for="task-channel" class="block text-gray-300 font-semibold mb-1">Promotion Channel</label>
+            <select id="task-channel" class="w-full rounded-xl bg-bliss-dark border border-bliss-border px-3 py-2.5 text-white focus:outline-none focus:border-bliss-gold">
+              <option value="WhatsApp Status (₦100)">WhatsApp Status (₦100)</option>
+              <option value="TikTok Public Post (₦200)">TikTok Public Post (₦200)</option>
+              <option value="Facebook Public Post (₦200)">Facebook Public Post (₦200)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="task-views" class="block text-gray-300 font-semibold mb-1">Reported Views / Reach</label>
+            <input id="task-views" type="number" min="0" placeholder="e.g. 180" required class="w-full rounded-xl bg-bliss-dark border border-bliss-border px-3 py-2.5 text-white focus:outline-none focus:border-bliss-gold" />
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="task-proof" class="block text-gray-300 font-semibold mb-1">Post Link or Screenshot Note</label>
+            <input id="task-proof" type="text" placeholder="Paste public TikTok/Facebook URL or note 20–23h WhatsApp view screenshot" required class="w-full rounded-xl bg-bliss-dark border border-bliss-border px-3 py-2.5 text-white focus:outline-none focus:border-bliss-gold" />
+          </div>
+
+          <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-2 pt-1">
+            <span id="task-feedback" class="text-xs text-gray-400">Log in to attach your personal PB code to your task log.</span>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold transition cursor-pointer">
+              Log Task Entry
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Required 24-Hour Rotating Write-Up & All-7 Categories Grid -->
+    <section class="space-y-5">
+      <div class="bg-bliss-card border border-bliss-gold/40 rounded-2xl p-5 sm:p-6 shadow-lg space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-bliss-border pb-3.5">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 text-bliss-gold border border-amber-500/40">
+                Required Write-Up • Rotates Every 24 Hours
+              </span>
+              <span id="rotation-cycle-badge" class="text-[11px] font-mono text-emerald-400">Active 24h Cycle</span>
+            </div>
+            <h2 id="active-writeup-theme" class="text-lg font-bold text-white mt-1.5">24h Rotation 1/7</h2>
+            <p class="text-xs text-bliss-gold font-medium mt-0.5">
+              Personal code auto-replaces <span class="font-mono underline">[YOUR-CODE]</span> when logged in. Post once between 12pm and 6pm.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onclick="toggleAllWriteupsGrid()"
+              id="toggle-all-writeups-btn"
+              class="px-3 py-2 rounded-xl bg-bliss-surface hover:bg-bliss-border border border-bliss-border text-xs font-semibold text-emerald-300 transition cursor-pointer"
+            >
+              Show All 7 Write-Ups
+            </button>
+            <button
+              type="button"
+              onclick="cycleWriteupOffset()"
+              class="px-3 py-2 rounded-xl bg-bliss-surface hover:bg-bliss-border border border-bliss-border text-xs font-semibold text-gray-200 transition cursor-pointer"
+            >
+              Next 24h Rotation Preview
+            </button>
+            <button
+              type="button"
+              onclick="copyActiveWriteup()"
+              class="px-4 py-2 rounded-xl bg-bliss-gold hover:bg-bliss-goldHover text-black text-xs font-extrabold transition flex items-center gap-1.5 shadow cursor-pointer"
+            >
+              Copy Today's Write-Up
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <pre id="active-writeup-box" class="text-xs sm:text-sm text-gray-100 bg-bliss-dark p-4 rounded-xl border border-bliss-border leading-relaxed whitespace-pre-wrap font-sans"></pre>
+        </div>
+
+        <div id="all-writeups-panel" class="hidden pt-4 border-t border-bliss-border space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-white">All 7 Daily 24-Hour Rotations &amp; Categories</h3>
+              <p class="text-[11px] text-gray-400">
+                Every 24 hours the schedule advances to the next category. The active rotation is highlighted below.
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="resetWriteupPreviewToCurrent()"
+              class="px-2.5 py-1 rounded-lg bg-bliss-surface hover:bg-bliss-border border border-bliss-border text-[11px] font-semibold text-bliss-gold transition cursor-pointer"
+            >
+              Jump to Current 24h Slot
+            </button>
+          </div>
+
+          <div id="all-writeups-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        </div>
+      </div>
+
+      <!-- Daily Flyers & Videos Vault with Custom Graphic Cards -->
+      <div class="bg-bliss-card border border-bliss-border rounded-2xl p-5 sm:p-6 space-y-4 shadow">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-bliss-border pb-3.5">
+          <div>
+            <h2 class="text-lg font-bold text-white flex items-center gap-2">
+              <span class="w-2 h-5 bg-emerald-400 rounded-full"></span>
+              Daily Flyers &amp; Videos Vault (Graphic Cards)
+            </h2>
+            <p class="text-xs text-gray-400 mt-0.5">
+              Select a graphic card or request raw flyers/videos on WhatsApp at <strong class="text-white">+234 816 336 5896</strong>.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onclick="requestMediaOnWhatsApp()"
+              class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition cursor-pointer"
+            >
+              Request Flyer / Video on WhatsApp
+            </button>
+            <button
+              type="button"
+              onclick="openFlyerModal()"
+              class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-bliss-surface hover:bg-bliss-border border border-bliss-gold/40 text-bliss-gold text-xs font-semibold transition cursor-pointer"
+            >
+              Full Menu Card
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Graphic Card 1: Meals, Soups & Rice -->
+          <div class="rounded-xl bg-bliss-dark border border-bliss-border overflow-hidden flex flex-col justify-between">
+            <div>
+              <svg class="w-full h-36 block border-b border-bliss-border" viewBox="0 0 360 144" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Meals, Soups and Rice Graphic">
+                <rect width="360" height="144" fill="#181207" />
+                <circle cx="305" cy="36" r="54" fill="#fbbf24" fill-opacity="0.14" />
+                <circle cx="62" cy="74" r="34" fill="#fbbf24" fill-opacity="0.18" stroke="#fbbf24" stroke-width="1.5" />
+                <circle cx="62" cy="74" r="21" fill="#111114" stroke="#fbbf24" stroke-dasharray="3 3" />
+                <text x="112" y="54" fill="#fbbf24" font-size="10" font-weight="800" letter-spacing="1">DINING &amp; SOUP</text>
+                <text x="112" y="76" fill="#ffffff" font-size="16" font-weight="800">Soups, Rice &amp; Pasta</text>
+                <text x="112" y="96" fill="#d1d5db" font-size="11">Traditional delicacies &amp; hot meals</text>
+                <rect x="112" y="108" width="118" height="20" rx="6" fill="#fbbf24" fill-opacity="0.18" />
+                <text x="171" y="122" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="700">WA / FB PROMO</text>
+              </svg>
+              <div class="p-3.5 text-xs text-gray-400">
+                Promote soups, traditional delicacies, rice, and pasta dishes for lunch and dinner orders.
+              </div>
+            </div>
+            <div class="px-3.5 pb-3.5">
+              <button
+                type="button"
+                onclick="openFlyerModal()"
+                class="w-full py-2 rounded-lg bg-bliss-surface hover:bg-bliss-border border border-bliss-border text-xs font-semibold text-bliss-gold transition cursor-pointer"
+              >
+                Preview Meals Card
+              </button>
+            </div>
+          </div>
+
+          <!-- Graphic Card 2: Fast Food, Grills & Drinks -->
+          <div class="rounded-xl bg-bliss-dark border border-bliss-border overflow-hidden flex flex-col justify-between">
+            <div>
+              <svg class="w-full h-36 block border-b border-bliss-border" viewBox="0 0 360 144" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fast Food, Grills and Drinks Graphic">
+                <rect width="360" height="144" fill="#071812" />
+                <circle cx="308" cy="108" r="56" fill="#34d399" fill-opacity="0.14" />
+                <rect x="34" y="44" width="56" height="56" rx="14" fill="#10b981" fill-opacity="0.16" stroke="#34d399" stroke-width="1.5" />
+                <path d="M50 72H74M62 60V84" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" />
+                <text x="112" y="54" fill="#34d399" font-size="10" font-weight="800" letter-spacing="1">GRILLS &amp; DRINKS</text>
+                <text x="112" y="76" fill="#ffffff" font-size="16" font-weight="800">Shawarma, Pizza &amp; Grills</text>
+                <text x="112" y="96" fill="#d1d5db" font-size="11">Smoothies, cocktails &amp; mocktails</text>
+                <rect x="112" y="108" width="136" height="20" rx="6" fill="#34d399" fill-opacity="0.16" />
+                <text x="180" y="122" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="700">WA / IG / TIKTOK</text>
+              </svg>
+              <div class="p-3.5 text-xs text-gray-400">
+                Highlight shawarma, pizza, burgers, barbecue fish, pepper soup, smoothies, and mocktails.
+              </div>
+            </div>
+            <div class="px-3.5 pb-3.5">
+              <button
+                type="button"
+                onclick="requestMediaOnWhatsApp()"
+                class="w-full py-2 rounded-lg bg-bliss-surface hover:bg-bliss-border border border-bliss-border text-xs font-semibold text-gray-200 transition cursor-pointer"
+              >
+                Request Grills &amp; Drinks Media
+              </button>
+            </div>
+          </div>
+
+          <!-- Graphic Card 3: Lounge, Matchday & Cinema -->
+          <div class="rounded-xl bg-bliss-dark border border-bliss-border overflow-hidden flex flex-col justify-between">
+            <div>
+              <svg class="w-full h-36 block border-b border-bliss-border" viewBox="0 0 360 144" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Matchday, Cinema and Lounge Graphic">
+                <rect width="360" height="144" fill="#08131d" />
+                <circle cx="304" cy="34" r="52" fill="#38bdf8" fill-opacity="0.14" />
+                <rect x="34" y="46" width="56" height="52" rx="12" fill="#38bdf8" fill-opacity="0.14" stroke="#38bdf8" stroke-width="1.5" />
+                <path d="M56 62L72 72L56 82V62Z" fill="#38bdf8" />
+                <text x="112" y="54" fill="#38bdf8" font-size="10" font-weight="800" letter-spacing="1">LOUNGE &amp; EVENTS</text>
+                <text x="112" y="76" fill="#ffffff" font-size="16" font-weight="800">Matchday &amp; Cinema</text>
+                <text x="112" y="96" fill="#d1d5db" font-size="11">Karaoke, live football &amp; Wi-Fi</text>
+                <rect x="112" y="108" width="136" height="20" rx="6" fill="#38bdf8" fill-opacity="0.16" />
+                <text x="180" y="122" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="700">FB / TIKTOK / WA</text>
+              </svg>
+              <div class="p-3.5 text-xs text-gray-400">
+                Promote live football matchdays, cinema nights, karaoke, and lounge hangouts at Hilltop.
+              </div>
+            </div>
+            <div class="px-3.5 pb-3.5">
+              <button
+                type="button"
+                onclick="requestMediaOnWhatsApp()"
+                class="w-full py-2 rounded-lg bg-bliss-surface hover:bg-bliss-border border border-bliss-border text-xs font-semibold text-gray-200 transition cursor-pointer"
+              >
+                Request Lounge &amp; Event Media
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Promoter Auth Modal -->
+  <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-bliss-card border border-bliss-border p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-bliss-border pb-3">
+        <h3 id="auth-modal-title" class="text-base font-bold text-white">Promoter Account</h3>
+        <button type="button" onclick="closeModal('auth-modal')" class="text-gray-400 hover:text-white text-sm font-bold cursor-pointer">✕</button>
+      </div>
+
+      <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-3 text-xs">
+        <div id="auth-name-wrap">
+          <label for="auth-name" class="block text-gray-300 font-semibold mb-1">Full Name</label>
+          <input id="auth-name" type="text" placeholder="Enter your full name" class="w-full rounded-xl bg-bliss-dark border border-bliss-border px-3 py-2.5 text-white" />
+        </div>
+        <div>
+          <label for="auth-phone" class="block text-gray-300 font-semibold mb-1">Phone Number</label>
+          <input id="auth-phone" type="tel" placeholder="e.g. 08163365896" required class="w-full rounded-xl bg-bliss-dark border border-bliss-border px-3 py-2.5 text-white" />
+        </div>
+        <div>
+          <label for="auth-pin" class="block text-gray-300 font-semibold mb-1">4-Digit PIN</label>
+          <input id="auth-pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" required class="w-full rounded-xl bg-bliss-dark border border-bliss-border px-3 py-2.5 text-white font-mono" />
+        </div>
+        <button type="submit" id="auth-submit-btn" class="w-full py-2.5 rounded-xl bg-bliss-gold hover:bg-bliss-goldHover text-black font-extrabold transition cursor-pointer">
+          Continue
+        </button>
+      </form>
+
+      <div class="text-center text-xs text-gray-400">
+        <button type="button" onclick="toggleAuthMode()" id="auth-switch-btn" class="text-bliss-gold hover:underline font-semibold cursor-pointer">
+          Need an account? Create Promoter Account
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu / Flyer Preview Modal -->
+  <div id="flyer-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-2xl bg-bliss-card border border-bliss-gold/40 p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-bliss-border pb-3">
+        <div>
+          <h3 class="text-base font-extrabold text-white">Paradise Bliss Menu &amp; Lounge Card</h3>
+          <p class="text-xs text-gray-400">Maryland Street, Hilltop • +234 816 336 5896</p>
+        </div>
+        <button type="button" onclick="closeModal('flyer-modal')" class="text-gray-400 hover:text-white text-sm font-bold cursor-pointer">✕</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+        <div class="p-3 rounded-xl bg-bliss-dark border border-bliss-border">
+          <p class="font-bold text-bliss-gold mb-1">Traditional &amp; Soups</p>
+          <p class="text-gray-300">Nsala, Afang, Bitter Leaf soup, rich soups &amp; traditional delicacies</p>
+        </div>
+        <div class="p-3 rounded-xl bg-bliss-dark border border-bliss-border">
+          <p class="font-bold text-emerald-400 mb-1">Rice, Pasta &amp; Fast Food</p>
+          <p class="text-gray-300">Rice &amp; pasta dishes, shawarma, pizza, burgers &amp; snacks</p>
+        </div>
+        <div class="p-3 rounded-xl bg-bliss-dark border border-bliss-border">
+          <p class="font-bold text-sky-400 mb-1">Grills &amp; Drinks</p>
+          <p class="text-gray-300">Bush meat pepper soup, barbecue fish, smoothies, cocktails &amp; mocktails</p>
+        </div>
+        <div class="p-3 rounded-xl bg-bliss-dark border border-bliss-border">
+          <p class="font-bold text-amber-300 mb-1">Lounge &amp; Events</p>
+          <p class="text-gray-300">Matchday viewings, cinema nights, karaoke &amp; Wi-Fi</p>
+        </div>
+      </div>
+      <div class="flex justify-end">
+        <button type="button" onclick="closeModal('flyer-modal')" class="px-4 py-2 rounded-xl bg-bliss-gold text-black text-xs font-extrabold cursor-pointer">
+          Close Card
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Manager Admin Modal -->
+  <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-bliss-card border border-bliss-border p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-bliss-border pb-3">
+        <h3 class="text-base font-bold text-white">Manager Admin Overview</h3>
+        <button type="button" onclick="closeModal('admin-modal')" class="text-gray-400 hover:text-white text-sm font-bold cursor-pointer">✕</button>
+      </div>
+      <p class="text-xs text-gray-300 leading-relaxed">
+        When hosted on a static host (such as Netlify), promoter accounts and logged task drafts persist in each visitor's browser <code class="text-bliss-gold">localStorage</code> unless connected to a shared database or backend.
+      </p>
+      <div class="p-3 rounded-xl bg-bliss-dark border border-bliss-border text-xs space-y-1">
+        <p class="text-gray-400">Total Logged Tasks in Browser:</p>
+        <p id="admin-task-total" class="text-lg font-extrabold text-bliss-gold">0</p>
+      </div>
+      <button type="button" onclick="closeModal('admin-modal')" class="w-full py-2 rounded-xl bg-bliss-surface hover:bg-bliss-border border border-bliss-border text-xs font-bold text-white cursor-pointer">
+        Done
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = '2348163365896';
+    const STORAGE_KEY = 'paradise_bliss_graphics_hub_v1';
+
+    const WRITEUP_ROTATIONS = [
+      {
+        theme: 'Fresh Meals, Rice, Soups & Grills for Everyone',
+        body: `🌴 PARADISE BLISS — Freshly Prepared Meals & Lounge Vibe
+📍 Maryland Street, Hilltop (Beside End In Praise Lodge)
+
+Hot rice & pasta dishes, rich soups & traditional delicacies, shawarma, pizza, grills, and chilled drinks.
+Use my promo code [YOUR-CODE] when ordering or visiting!
+📲 WhatsApp: +234 816 336 5896`
+      },
+      {
+        theme: 'Traditional Delicacies & Rich Soups',
+        body: `🍲 TRADITIONAL DELICACIES & RICH SOUPS AT PARADISE BLISS
+📍 Maryland Street, Hilltop (Beside End In Praise Lodge)
+
+Enjoy freshly cooked traditional delicacies, rich soups, and wholesome sides.
+Quote my promo code [YOUR-CODE] when ordering!
+📲 WhatsApp: +234 816 336 5896`
+      },
+      {
+        theme: 'Rice, Pasta & Fast Food Favorites',
+        body: `🍕 RICE, PASTA, SHAWARMA, PIZZA & BURGERS
+📍 Maryland Street, Hilltop (Beside End In Praise Lodge)
+
+Craving hot rice, pasta, shawarma, pizza, or burgers? Come through or order for pickup/delivery.
+Use promo code [YOUR-CODE]!
+📲 WhatsApp: +234 816 336 5896`
+      },
+      {
+        theme: 'Grills & Pepper Soup Specials',
+        body: `🔥 GRILLS & PEPPER SOUP AT PARADISE BLISS
+📍 Maryland Street, Hilltop (Beside End In Praise Lodge)
+
+Smoky grills and hot pepper soup served fresh in a relaxed lounge atmosphere.
+Mention promo code [YOUR-CODE]!
+📲 WhatsApp: +234 816 336 5896`
+      },
+      {
+        theme: 'Smoothies, Mocktails & Refreshing Drinks',
+        body: `🥤 SMOOTHIES, MOCKTAILS & CHILLED REFRESHMENTS
+📍 Maryland Street, Hilltop (Beside End In Praise Lodge)
+
+Beat the heat with fresh smoothies, mocktails, and cold drinks.
+Use my promo code [YOUR-CODE]!
+📲 WhatsApp: +234 816 336 5896`
+      },
+      {
+        theme: 'Live Football Matchday & Viewing Center',
+        body: `⚽ MATCHDAY VIEWING AT PARADISE BLISS
+📍 Maryland Street, Hilltop (Beside End In Praise Lodge)
+
+Catch live football matches with cold drinks, snacks, and great energy.
+Use promo code [YOUR-CODE]!
+📲 WhatsApp: +234 816 336 5896`
+      },
+      {
+        theme: 'Cinema Nights, Karaoke & Lounge Hangouts',
+        body: `🎬 CINEMA NIGHTS, KARAOKE & LOUNGE HANGOUTS
+📍 Maryland Street, Hilltop (Beside End In Praise Lodge)
+
+Movies, karaoke, Wi-Fi, and lounge vibes at Paradise Bliss.
+Quote promo code [YOUR-CODE]!
+📲 WhatsApp: +234 816 336 5896`
+      }
+    ];
+
+    let authMode = 'login';
+    let rotationOffset = 0;
+    let state = {
+      user: null,
+      tasks: [],
+      referrals: 0
+    };
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (saved && typeof saved === 'object') {
+          state = { ...state, ...saved };
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function getActiveIndex() {
+      const dayIndex = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
+      return (dayIndex + rotationOffset) % WRITEUP_ROTATIONS.length;
+    }
+
+    function applyPromoCode(text) {
+      const code = state.user ? state.user.code : '[YOUR-CODE]';
+      return text.replaceAll('[YOUR-CODE]', code);
+    }
+
+    function renderAccount() {
+      const loggedIn = Boolean(state.user);
+      document.getElementById('account-logged-out-msg').classList.toggle('hidden', loggedIn);
+      document.getElementById('account-logged-in-msg').classList.toggle('hidden', !loggedIn);
+      document.getElementById('account-logged-in-msg').classList.toggle('flex', loggedIn);
+      document.getElementById('header-login-btn').classList.toggle('hidden', loggedIn);
+      document.getElementById('header-user-badge').classList.toggle('hidden', !loggedIn);
+      document.getElementById('header-user-badge').classList.toggle('flex', loggedIn);
+
+      if (loggedIn) {
+        document.getElementById('header-user-code').textContent = state.user.code;
+        document.getElementById('welcome-promoter-name').textContent = state.user.name;
+        document.getElementById('welcome-promoter-code').textContent = state.user.code;
+        document.getElementById('welcome-promoter-phone').textContent = state.user.phone;
+        document.getElementById('wallet-code-pill').textContent = state.user.code;
+        document.getElementById('task-feedback').textContent = `Submitting under ${state.user.code} (${state.user.name}).`;
+      } else {
+        document.getElementById('wallet-code-pill').textContent = 'GUEST';
+        document.getElementById('task-feedback').textContent = 'Log in to attach your personal PB code to your task log.';
+      }
+
+      const taskPayout = state.tasks.reduce((sum, t) => sum + t.amount, 0);
+      const balance = taskPayout + (state.referrals * 500);
+      document.getElementById('wallet-balance-display').textContent = `₦${balance.toLocaleString()}`;
+      document.getElementById('wallet-task-count').textContent = String(state.tasks.length);
+      document.getElementById('wallet-referral-count').textContent = String(state.referrals);
+      document.getElementById('admin-task-total').textContent = String(state.tasks.length);
+
+      const statusEl = document.getElementById('wallet-payout-status');
+      if (balance >= 1000) {
+        statusEl.textContent = 'Unlocked: Balance is ₦1,000+ and eligible for payout review';
+        statusEl.className = 'text-xs text-emerald-400 font-semibold';
+      } else {
+        statusEl.textContent = 'Locked until balance reaches ₦1,000+';
+        statusEl.className = 'text-xs text-amber-300 font-medium';
+      }
+    }
+
+    function renderWriteups() {
+      const idx = getActiveIndex();
+      const current = WRITEUP_ROTATIONS[idx];
+      document.getElementById('active-writeup-theme').textContent =
+        `24h Rotation ${idx + 1}/${WRITEUP_ROTATIONS.length} • ${current.theme}`;
+      document.getElementById('active-writeup-box').textContent = applyPromoCode(current.body);
+
+      const grid = document.getElementById('all-writeups-grid');
+      if (grid) {
+        grid.innerHTML = WRITEUP_ROTATIONS.map((item, i) => {
+          const isActive = i === idx;
+          return `
+            <div class="p-3.5 rounded-xl bg-bliss-dark border ${isActive ? 'border-bliss-gold' : 'border-bliss-border'} space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-white">${i + 1}. ${item.theme}</span>
+                ${isActive ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-bliss-gold">ACTIVE</span>' : ''}
+              </div>
+              <pre class="text-[11px] text-gray-300 whitespace-pre-wrap font-sans leading-relaxed">${applyPromoCode(item.body)}</pre>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function openAuthModal(mode) {
+      authMode = mode;
+      const isRegister = mode === 'register';
+      document.getElementById('auth-modal-title').textContent = isRegister ? 'Create Promoter Account' : 'Promoter Login';
+      document.getElementById('auth-name-wrap').classList.toggle('hidden', !isRegister);
+      document.getElementById('auth-submit-btn').textContent = isRegister ? 'Create Account & Get PB Code' : 'Login';
+      document.getElementById('auth-switch-btn').textContent = isRegister
+        ? 'Already have an account? Login'
+        : 'Need an account? Create Promoter Account';
+      document.getElementById('auth-modal').classList.remove('hidden');
+    }
+
+    function toggleAuthMode() {
+      openAuthModal(authMode === 'login' ? 'register' : 'login');
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const phone = document.getElementById('auth-phone').value.trim();
+      const pin = document.getElementById('auth-pin').value.trim();
+      const rawName = document.getElementById('auth-name').value.trim();
+      const digits = phone.replace(/\D/g, '').slice(-4).padStart(4, '0');
+      state.user = {
+        name: rawName || `Promoter ${digits}`,
+        phone,
+        pin,
+        code: `PB-${digits}`
+      };
+      saveState();
+      closeModal('auth-modal');
+      renderAccount();
+      renderWriteups();
+    }
+
+    function logoutPromoter() {
+      state.user = null;
+      saveState();
+      renderAccount();
+      renderWriteups();
+    }
+
+    function handleTaskSubmit(e) {
+      e.preventDefault();
+      const channel = document.getElementById('task-channel').value;
+      const views = Number(document.getElementById('task-views').value || 0);
+      const proof = document.getElementById('task-proof').value.trim();
+      const amount = channel.includes('₦200') ? 200 : 100;
+
+      state.tasks.push({
+        channel,
+        views,
+        proof,
+        amount,
+        code: state.user ? state.user.code : 'GUEST',
+        createdAt: new Date().toISOString()
+      });
+      saveState();
+      e.target.reset();
+      renderAccount();
+      document.getElementById('task-feedback').textContent = `Logged ${channel} (${views} views) for ${state.user ? state.user.code : 'GUEST'}.`;
+    }
+
+    function requestPayout() {
+      const msg = encodeURIComponent(
+        `Hello Paradise Bliss, I am requesting a payout review for ${state.user ? state.user.code : 'my promoter account'}.`
+      );
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function requestMediaOnWhatsApp() {
+      const msg = encodeURIComponent("Hello Paradise Bliss, please send today's flyer/video for promotion.");
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function openFlyerModal() {
+      document.getElementById('flyer-modal').classList.remove('hidden');
+    }
+
+    function openAdminModal() {
+      document.getElementById('admin-task-total').textContent = String(state.tasks.length);
+      document.getElementById('admin-modal').classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function toggleAllWriteupsGrid() {
+      const panel = document.getElementById('all-writeups-panel');
+      const btn = document.getElementById('toggle-all-writeups-btn');
+      const hidden = panel.classList.toggle('hidden');
+      btn.textContent = hidden ? 'Show All 7 Write-Ups' : 'Hide All 7 Write-Ups';
+    }
+
+    function cycleWriteupOffset() {
+      rotationOffset = (rotationOffset + 1) % WRITEUP_ROTATIONS.length;
+      renderWriteups();
+    }
+
+    function resetWriteupPreviewToCurrent() {
+      rotationOffset = 0;
+      renderWriteups();
+    }
+
+    function copyActiveWriteup() {
+      const text = document.getElementById('active-writeup-box').textContent;
+      navigator.clipboard?.writeText(text).catch(() => {});
+    }
+
+    loadState();
+    renderAccount();
+    renderWriteups();
+  </script>
+</body>
+</html>
